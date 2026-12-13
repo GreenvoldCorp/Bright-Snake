@@ -1,0 +1,3 @@
+/* generert av tools/build_assets.py */
+window.BS = window.BS || {};
+BS.SPRITES = {"tuva":{"w":304,"h":383,"neckY":281,"fade":26,"neckX":160.0,"bodyH":102,"headH":307},"pernille":{"w":272,"h":370,"neckY":259,"fade":33,"neckX":129.5,"bodyH":111,"headH":292},"hanna":{"w":305,"h":380,"neckY":342,"fade":30,"neckX":152.0,"bodyH":38,"headH":372},"download":{"w":416,"h":351,"neckY":217,"fade":24,"neckX":213.5,"bodyH":134,"headH":241},"julian":{"w":476,"h":760,"neckY":353,"fade":38,"neckX":225.5,"bodyH":407,"headH":391},"mathias":{"w":634,"h":760,"neckY":345,"fade":38,"neckX":330.5,"bodyH":415,"headH":383},"selfie":{"w":482,"h":760,"neckY":509,"fade":45,"neckX":283.0,"bodyH":251,"headH":554},"bright":{"w":876,"h":1181}};

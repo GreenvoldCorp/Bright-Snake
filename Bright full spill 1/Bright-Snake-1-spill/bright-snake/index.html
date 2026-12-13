@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bright Snake – Festival Arena</title>
+<link rel="icon" type="image/png" href="assets/ui/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="game" width="1600" height="900" aria-label="Bright Snake – festivalarena med spillefelt"></canvas>
+
+    <!-- HUD (på scenen) -->
+    <div id="hud" aria-label="Spillstatus">
+      <canvas id="portrait" width="132" height="132" title="Bright"></canvas>
+      <div class="stat"><span class="lbl">POENG</span><span class="val" id="score">0</span></div>
+      <div class="stat"><span class="lbl">HIGHSCORE</span><span class="val gold" id="high">0</span></div>
+      <div class="stat"><span class="lbl">LENGDE</span><span class="val" id="length">4</span></div>
+      <div class="stat"><span class="lbl">FART</span><span class="val" id="speed">1.0×</span><span class="meter"><i id="speedBar"></i></span></div>
+      <div class="stat"><span class="lbl">FEIL</span><span class="pips" id="pips"><i></i><i></i><i></i></span></div>
+    </div>
+    <div id="hudBtns">
+      <button id="pauseBtn" class="round" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button id="restartBtn" class="round" title="Start på nytt (R)" aria-label="Start på nytt"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6.5 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg></button>
+    </div>
+
+    <!-- Musikkspiller (DJ-pult) -->
+    <div id="player">
+      <button id="prevBtn" class="ico" title="Forrige sang" aria-label="Forrige"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="playBtn" class="ico big" title="Spill / stopp musikk" aria-label="Spill av"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+      <button id="nextBtn" class="ico" title="Neste sang" aria-label="Neste"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <div id="trackInfo"><button id="listBtn" title="Vis spilleliste"><b id="trackTitle">—</b><small id="trackArtist"></small></button><div id="prog"><i id="progBar"></i></div></div>
+      <button id="shuffleBtn" class="ico" title="Tilfeldig rekkefølge" aria-pressed="false" aria-label="Tilfeldig rekkefølge"><svg viewBox="0 0 24 24"><path d="M17 3h4v4l-1.5-1.5L14 11l-1.4-1.4 5.5-5.5zM3 7h4l10 10h2.5L18 15.5 21 19l-3 3.5V20h-2L5.6 9H3zm1.4 9.6L8 13l1.4 1.4L5.8 18z" transform="translate(0 -1)"/></svg></button>
+      <label class="vol" title="Volum"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8a5 5 0 0 1 0 8l-1-1.5a3.2 3.2 0 0 0 0-5zM18.5 5.5a8.5 8.5 0 0 1 0 13L17.4 17a6.7 6.7 0 0 0 0-10z"/></svg><input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volum"></label>
+      <div id="playlist" hidden></div>
+    </div>
+
+    <div id="countdown" hidden>3</div>
+    <div id="toast" hidden></div>
+
+    <!-- Skjermbilder (over spillefeltet) -->
+    <div id="screens">
+      <section id="scrLoading" class="screen show"><div class="card"><h2>LASTER FESTIVALEN…</h2><div class="loadbar"><i id="loadBar"></i></div><p id="loadMsg">Setter opp scenen</p></div></section>
+
+      <section id="scrStart" class="screen"><div class="card wide">
+        <div class="kicker">FESTIVAL ARENA</div><h2>BRIGHT SNAKE</h2>
+        <p class="lead">Styr Bright gjennom arenaen. Samle det grønne – unngå det røde.</p>
+        <div class="legend"><div class="col good"><h3>SAMLE <small>poeng + lengre slange</small></h3><div id="legGood" class="icons"></div></div><div class="col bad"><h3>UNNGÅ <small>feilpoeng</small></h3><div id="legBad" class="icons"></div></div></div>
+        <p class="rules">Tre feil, veggen eller din egen kropp = <b>Game Over</b>.</p>
+        <button id="startBtn" class="cta">SPILL NÅ</button>
+        <p class="keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> styrer · <kbd>P</kbd> pause · <kbd>R</kbd> restart</p>
+      </div></section>
+
+      <section id="scrPause" class="screen"><div class="card">
+        <h2>PAUSE</h2><p class="lead">Festen fortsetter – musikken går videre.</p>
+        <div class="btnrow"><button id="resumeBtn" class="cta">FORTSETT</button><button id="pauseRestartBtn" class="ghost">START PÅ NYTT</button></div>
+        <p class="keys"><kbd>P</kbd> fortsett · <kbd>R</kbd> restart</p>
+      </div></section>
+
+      <section id="scrOver" class="screen"><div class="card">
+        <div class="kicker" id="overReason">Bright traff veggen</div><h2 class="red">GAME OVER</h2>
+        <div class="results"><div><span>POENG</span><b id="overScore">0</b></div><div><span>LENGDE</span><b id="overLength">4</b></div><div><span>HIGHSCORE</span><b id="overHigh">0</b></div></div>
+        <p class="newrec" id="newRec" hidden>★ NY REKORD ★</p>
+        <button id="retryBtn" class="cta">PRØV IGJEN</button>
+        <p class="keys"><kbd>R</kbd> eller <kbd>Mellomrom</kbd></p>
+      </div></section>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="color:#fff;padding:2em">Bright Snake krever JavaScript.</p></noscript>
+
+<!-- Klassiske skript (ingen ES-moduler, slik at spillet virker direkte fra fil) -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/sprite-meta.js"></script>
+<script src="js/analysis-data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/items.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/bright.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
